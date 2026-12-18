@@ -5,6 +5,13 @@ on:
     # Every 3 hours. Each watch is only searched when its own interval is due,
     # and the monthly search budget in data/watches.json is never exceeded.
     - cron: "23 */3 * * *"
+  # Also check right away when watches are added or edited from the app.
+  push:
+    branches: [main]
+    paths:
+      - "data/watches.json"
+      - "scripts/check.mjs"
+      - ".github/workflows/check-prices.yml"
   workflow_dispatch:
     inputs:
       watch:
