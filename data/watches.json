@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "monthlyBudget": 240,
+    "flexPerRun": 2
+  },
+  "watches": [
+    {
+      "id": "wexample1",
+      "name": "סופ״ש באתונה",
+      "from": ["TLV"],
+      "to": ["ATH"],
+      "trip": "rt",
+      "mode": "flex",
+      "wFrom": "2027-01-07",
+      "wTo": "2027-03-31",
+      "nMin": 3,
+      "nMax": 3,
+      "dd": [4],
+      "rd": [0],
+      "dt": ["morning"],
+      "rt": ["evening"],
+      "dur": null,
+      "stops": "0",
+      "air": [],
+      "avoid": [],
+      "bags": "carry",
+      "cabin": "economy",
+      "ad": 1,
+      "ch": 0,
+      "cur": "ILS",
+      "target": 900,
+      "pct": 5,
+      "newLow": true,
+      "freq": 12,
+      "on": true,
+      "created": 1797580000000
+    }
+  ]
+}

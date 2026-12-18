@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מעקב טיסות</title>
+<meta name="description" content="מעקב אישי אחרי מחירי טיסות עם התראות על ירידות מחיר">
+<meta name="theme-color" content="#2f6bff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i>מעקב טיסות</div>
+    <button class="ghost icon" id="btnAlerts" type="button" aria-label="התראות"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><b class="dot hidden" id="unread">0</b></button>
+    <button class="ghost icon" id="btnSettings" type="button" aria-label="הגדרות"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="btn new" id="btnNew" type="button"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>מעקב חדש</span></button>
+  </div>
+</header>
+
+<section class="hero-band">
+  <div class="wrap">
+    <div id="banners"></div>
+    <div id="hero"><div class="empty-hero"><span class="spin"></span></div></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="bar">
+    <h2>המעקבים שלי</h2>
+    <input class="search" type="search" id="q" placeholder="חיפוש יעד" aria-label="חיפוש">
+    <div class="tabs" id="tabs" role="group" aria-label="סינון">
+      <button type="button" data-v="all" aria-pressed="true">הכל</button>
+      <button type="button" data-v="on" aria-pressed="false">פעילים</button>
+      <button type="button" data-v="deal" aria-pressed="false">מחיר טוב</button>
+      <button type="button" data-v="off" aria-pressed="false">מושהים</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">המחירים נלקחים מ-Google Flights. הם יכולים להשתנות עד רגע ההזמנה, אז כדאי לוודא את המחיר הסופי באתר.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form id="form" novalidate>
+    <div class="dh"><h2 id="dlgT">מעקב חדש</h2><button type="button" class="ghost" data-close>סגור</button></div>
+    <div class="db">
+      <div class="presets">
+        <button type="button" data-p="direct">ישירות בלבד</button>
+        <button type="button" data-p="weekend">סופ״ש ארוך ה׳–א׳</button>
+        <button type="button" data-p="mornEve">בוקר הלוך, ערב חזור</button>
+        <button type="button" data-p="bag">עם מזוודה</button>
+        <button type="button" data-p="flex3">גמיש, 3 חודשים</button>
+      </div>
+      <div class="sec">
+        <h4>לאן טסים</h4>
+        <div class="row">
+          <div class="f"><label for="f-from">מאיפה (קודי שדות, אפשר כמה)</label><input id="f-from" placeholder="TLV" autocomplete="off" dir="ltr"></div>
+          <div class="f"><label for="f-to">לאן (אפשר כמה)</label><input id="f-to" placeholder="ATH, LCA" autocomplete="off" dir="ltr"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label for="f-name">שם למעקב</label><input id="f-name" placeholder="חופשה ביוון"></div>
+          <div><span class="lab">סוג נסיעה</span><div class="seg"><label><input type="radio" name="trip" id="t-rt" value="rt" checked><span>הלוך-חזור</span></label><label><input type="radio" name="trip" id="t-ow" value="ow"><span>כיוון אחד</span></label></div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h4>מתי</h4>
+        <div class="seg"><label><input type="radio" name="mode" id="m-fix" value="fixed" checked><span>תאריכים קבועים</span></label><label><input type="radio" name="mode" id="m-flex" value="flex"><span>גמיש בטווח</span></label></div>
+        <div class="row" id="fixRow">
+          <div class="f"><label for="f-dep">יציאה</label><input type="date" id="f-dep"></div>
+          <div class="f rtOnly"><label for="f-ret">חזרה</label><input type="date" id="f-ret"></div>
+        </div>
+        <div id="flexRow" class="hidden">
+          <div class="row">
+            <div class="f"><label for="f-wfrom">יוצאים החל מ-</label><input type="date" id="f-wfrom"></div>
+            <div class="f"><label for="f-wto">ועד</label><input type="date" id="f-wto"></div>
+          </div>
+          <div class="row rtOnly">
+            <div class="f"><label for="f-nmin">מינימום לילות</label><input type="number" id="f-nmin" min="1" max="60" value="3"></div>
+            <div class="f"><label for="f-nmax">מקסימום לילות</label><input type="number" id="f-nmax" min="1" max="60" value="5"></div>
+          </div>
+          <p class="hint">בכל בדיקה נבדקים כמה צירופי תאריכים, ובמשך הזמן כל הטווח מכוסה.</p>
+        </div>
+        <span class="lab">ימי יציאה (בלי סימון = כל יום)</span>
+        <div class="chips" id="ddBox"></div>
+        <div class="rtOnly"><span class="lab">ימי חזרה</span><div class="chips" id="rdBox"></div></div>
+      </div>
+      <div class="sec">
+        <h4>שעות ועצירות</h4>
+        <span class="lab">המראה בהלוך (בלי סימון = כל שעה)</span>
+        <div class="chips" id="dtBox"></div>
+        <div class="rtOnly"><span class="lab">המראה בחזור</span><div class="chips" id="rtBox"></div></div>
+        <span class="lab">עצירות</span>
+        <div class="seg"><label><input type="radio" name="stops" id="s-any" value="any" checked><span>לא משנה</span></label><label><input type="radio" name="stops" id="s-1" value="1"><span>עד עצירה אחת</span></label><label><input type="radio" name="stops" id="s-0" value="0"><span>ישיר בלבד</span></label></div>
+        <div class="row"><div class="f"><label for="f-dur">משך טיסה מקסימלי (שעות)</label><input type="number" id="f-dur" min="1" max="48" placeholder="ללא הגבלה"></div></div>
+      </div>
+      <div class="sec">
+        <h4>טיסה ונוסעים</h4>
+        <div class="row">
+          <div class="f"><label for="f-air">רק החברות האלה</label><input id="f-air" placeholder="LY, A3" dir="ltr"></div>
+          <div class="f"><label for="f-avoid">בלי החברות האלה</label><input id="f-avoid" placeholder="W6" dir="ltr"></div>
+        </div>
+        <p class="hint">קודי חברות בשתי אותיות: LY אל על, IZ ארקיע, 6H ישראייר, A3 אגיאן, W6 וויז, FR ריינאייר, U2 איזיג׳ט.</p>
+        <span class="lab">כבודה</span>
+        <div class="seg"><label><input type="radio" name="bags" id="b-none" value="none" checked><span>תיק אישי</span></label><label><input type="radio" name="bags" id="b-carry" value="carry"><span>טרולי</span></label><label><input type="radio" name="bags" id="b-chk" value="checked"><span>מזוודה</span></label></div>
+        <div class="row">
+          <div class="f"><label for="f-cabin">מחלקה</label><select id="f-cabin"><option value="economy">תיירים</option><option value="premium">פרימיום</option><option value="business">עסקים</option><option value="first">ראשונה</option></select></div>
+          <div class="f"><label for="f-ad">מבוגרים</label><input type="number" id="f-ad" min="1" max="9" value="1"></div>
+          <div class="f"><label for="f-ch">ילדים</label><input type="number" id="f-ch" min="0" max="8" value="0"></div>
+          <div class="f"><label for="f-cur">מטבע</label><select id="f-cur"><option value="ILS">₪ שקל</option><option value="USD">$ דולר</option><option value="EUR">€ יורו</option></select></div>
+        </div>
+      </div>
+      <div class="sec">
+        <h4>מתי להתריע</h4>
+        <div class="row">
+          <div class="f"><label for="f-target">מחיר יעד (סה״כ לכל הנוסעים)</label><input type="number" id="f-target" min="0" placeholder="למשל 900"></div>
+          <div class="f"><label for="f-pct">ירידה של לפחות (%)</label><input type="number" id="f-pct" min="1" max="90" value="5"></div>
+          <div class="f"><label for="f-freq">כמה פעמים לבדוק</label><select id="f-freq"><option value="6">כל 6 שעות</option><option value="12" selected>פעמיים ביום</option><option value="24">פעם ביום</option><option value="0">רק כשאני מבקש</option></select></div>
+        </div>
+        <label class="sw"><input type="checkbox" id="f-low" checked> להתריע על כל שפל מחיר חדש</label>
+        <label class="sw"><input type="checkbox" id="f-on" checked> המעקב פעיל</label>
+      </div>
+      <p class="err" id="ferr" role="alert"></p>
+    </div>
+    <div class="df"><button type="submit" class="btn" id="save">שמור</button><button type="button" class="ghost" data-close>ביטול</button></div>
+  </form>
+</dialog>
+
+<dialog id="set" aria-labelledby="setT">
+  <form id="setForm" novalidate>
+    <div class="dh"><h2 id="setT">הגדרות</h2><button type="button" class="ghost" data-close>סגור</button></div>
+    <div class="db">
+      <div id="usage" class="banner" style="margin:0 0 14px"></div>
+      <div class="sec">
+        <h4>חיבור ל-GitHub (כדי להוסיף ולערוך מעקבים)</h4>
+        <div class="row">
+          <div class="f"><label for="s-owner">משתמש</label><input id="s-owner" dir="ltr" autocomplete="off"></div>
+          <div class="f"><label for="s-repo">ריפו</label><input id="s-repo" dir="ltr" autocomplete="off"></div>
+        </div>
+        <div class="f"><label for="s-token">טוקן גישה</label><input id="s-token" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…"></div>
+        <p class="hint" style="margin-top:6px">יוצרים <a id="patLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">טוקן מסוג Fine-grained</a> לריפו הזה בלבד, עם הרשאות <b>Contents: Read and write</b> ו-<b>Actions: Read and write</b>. הטוקן נשמר רק בדפדפן הזה.</p>
+      </div>
+      <div class="sec">
+        <h4>מכסת חיפושים</h4>
+        <div class="row">
+          <div class="f"><label for="s-budget">חיפושים בחודש</label><input id="s-budget" type="number" min="10" max="100000"></div>
+          <div class="f"><label for="s-flex">צירופי תאריכים לכל בדיקה (גמיש)</label><input id="s-flex" type="number" min="1" max="20"></div>
+        </div>
+        <p class="hint">בתוכנית החינמית של SerpApi יש 250 חיפושים בחודש. מעקב בתאריכים קבועים משתמש בחיפוש אחד לכל בדיקה.</p>
+      </div>
+      <div class="sec">
+        <h4>הגדרה חד-פעמית בריפו</h4>
+        <ol class="steps">
+          <li>פותחים חשבון חינמי ב-<a href="https://serpapi.com/users/sign_up" target="_blank" rel="noopener">SerpApi</a> ומעתיקים את ה-API key.</li>
+          <li>מוסיפים אותו כ-<a class="secLink" href="#" target="_blank" rel="noopener">Secret בריפו</a> בשם <code>SERPAPI_KEY</code>.</li>
+          <li>להתראות בטלפון: מתקינים את אפליקציית <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a>, נרשמים לנושא עם שם ייחודי שקשה לנחש, ומוסיפים אותו כ-Secret בשם <code>NTFY_TOPIC</code>.</li>
+        </ol>
+        <div class="f"><label for="s-ntfy">שם נושא ה-ntfy (רק לתזכורת ולקישור)</label><input id="s-ntfy" dir="ltr" autocomplete="off"></div>
+        <p class="hint" id="ntfyLink"></p>
+      </div>
+      <div class="sec">
+        <h4>התראות בדפדפן</h4>
+        <button type="button" class="ghost" id="askNotif">הפעל התראות במכשיר הזה</button>
+      </div>
+    </div>
+    <div class="df"><button type="submit" class="btn">שמור הגדרות</button><button type="button" class="ghost" data-close>ביטול</button></div>
+  </form>
+</dialog>
+
+<aside id="drawer" aria-label="התראות" aria-hidden="true">
+  <header><h2>התראות</h2><button type="button" class="ghost" id="closeD">סגור</button></header>
+  <div id="alist"></div>
+</aside>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
