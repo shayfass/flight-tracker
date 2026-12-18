@@ -1,7 +1,7 @@
 {
   "usage": {
     "month": "2026-12",
-    "searches": 2
+    "searches": 4
   },
   "watches": {
     "wexample1": {
@@ -9,6 +9,10 @@
         {
           "t": 1797583283184,
           "p": 1123
+        },
+        {
+          "t": 1797631771326,
+          "p": 1119
         }
       ],
       "combos": {
@@ -57,15 +61,61 @@
           "typ": null,
           "level": null,
           "t": 1797583283184
+        },
+        "2027-01-21|2027-01-24": {
+          "found": true,
+          "price": 1119,
+          "dep": "2027-01-21",
+          "ret": "2027-01-24",
+          "airline": "Bluebird Airways",
+          "out": {
+            "date": "2027-01-21",
+            "dep": "08:20",
+            "arr": "10:30",
+            "from": "TLV",
+            "to": "ATH",
+            "stops": 0,
+            "duration": "2h 10m"
+          },
+          "inb": {
+            "date": "2027-01-24"
+          },
+          "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTIxKABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMjQoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+          "typ": null,
+          "level": null,
+          "t": 1797631771326
+        },
+        "2027-01-28|2027-01-31": {
+          "found": true,
+          "price": 1285,
+          "dep": "2027-01-28",
+          "ret": "2027-01-31",
+          "airline": "Bluebird Airways",
+          "out": {
+            "date": "2027-01-28",
+            "dep": "08:20",
+            "arr": "10:30",
+            "from": "TLV",
+            "to": "ATH",
+            "stops": 0,
+            "duration": "2h 10m"
+          },
+          "inb": {
+            "date": "2027-01-31"
+          },
+          "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTI4KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMzEoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+          "typ": null,
+          "level": null,
+          "t": 1797631771326
         }
       },
-      "cursor": 2,
-      "checkedAt": 1797583283184,
+      "cursor": 4,
+      "checkedAt": 1797631771326,
       "last": {
-        "price": 1123,
+        "price": 1119,
         "airline": "Bluebird Airways",
         "out": {
-          "date": "2027-01-14",
+          "date": "2027-01-21",
           "dep": "08:20",
           "arr": "10:30",
           "from": "TLV",
@@ -74,22 +124,22 @@
           "duration": "2h 10m"
         },
         "inb": {
-          "date": "2027-01-17"
+          "date": "2027-01-24"
         },
-        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTE0KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMTcoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTIxKABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMjQoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
         "level": null,
-        "at": 1797583283184,
+        "at": 1797631771326,
         "source": "Google Flights"
       },
       "note": "",
-      "low": 1123,
+      "low": 1119,
       "high": 1123
     }
   },
   "lastRun": {
-    "at": 1797609060063,
-    "checked": 0,
-    "searches": 0,
+    "at": 1797631771326,
+    "checked": 1,
+    "searches": 2,
     "note": ""
   }
 }
