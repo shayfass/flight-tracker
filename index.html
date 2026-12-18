@@ -173,6 +173,24 @@
   </form>
 </dialog>
 
+<dialog id="conn" aria-labelledby="connT" style="width:min(520px,calc(100vw - 20px))">
+  <form id="connForm" novalidate>
+    <div class="dh"><h2 id="connT">חיבור המכשיר</h2><button type="button" class="ghost" data-close>סגור</button></div>
+    <div class="db">
+      <p id="connWhy" style="margin-top:0"></p>
+      <ol class="steps">
+        <li><a id="connLink" class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:4px 0 6px;border-radius:999px;text-decoration:none;color:#fff;font-weight:500" href="#" target="_blank" rel="noopener">פתח את GitHub ליצירת מפתח</a><br>
+          <span class="hint">כל השדות כבר ממולאים. רק בוחרים <b>Only select repositories</b>, מסמנים את <b id="connRepo">flight-tracker</b>, ולוחצים <b>Generate token</b>.</span></li>
+        <li>מעתיקים את המפתח ומדביקים כאן:
+          <div class="f" style="margin-top:6px"><input id="connTok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…" aria-label="מפתח גישה"></div></li>
+      </ol>
+      <p class="hint" style="margin:10px 0 0">המפתח נשמר רק בדפדפן הזה ונותן גישה רק לריפו של האפליקציה. בכל מכשיר חדש מחברים פעם אחת.</p>
+      <p class="err" id="connErr" role="alert"></p>
+    </div>
+    <div class="df"><button type="submit" class="btn" id="connGo">חבר</button><button type="button" class="ghost" data-close>ביטול</button></div>
+  </form>
+</dialog>
+
 <aside id="drawer" aria-label="התראות" aria-hidden="true">
   <header><h2>התראות</h2><button type="button" class="ghost" id="closeD">סגור</button></header>
   <div id="alist"></div>

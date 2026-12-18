@@ -124,7 +124,7 @@ function toastCheckDone(id) {
 function banners() {
   const b = [];
   if (loadErr) b.push(['warn', loadErr, 'הגדרות', 'settings']);
-  else if (!gh.canWrite) b.push(['', 'מצב צפייה. כדי להוסיף, לערוך ולבדוק מחירים עכשיו, חברו את GitHub בהגדרות.', 'חיבור', 'settings']);
+  else if (!gh.canWrite && CFG.watches.length) b.push(['', 'רוצים להוסיף או לערוך מעקבים מהמכשיר הזה? מחברים אותו פעם אחת, וזהו.', 'חיבור המכשיר', 'connect']);
   if (ST.lastRun?.note) b.push(['warn', ST.lastRun.note, 'איך מגדירים', 'settings']);
   const u = ST.usage, bud = CFG.settings?.monthlyBudget || 240;
   if (u?.searches >= bud) b.push(['warn', 'נגמרה מכסת החיפושים של החודש (' + u.searches + '/' + bud + '). הבדיקות יחזרו בתחילת החודש.', 'הגדרות', 'settings']);
@@ -254,7 +254,7 @@ function notifyNew() {
 
 /* ================= actions ================= */
 async function checkNow(id) {
-  if (!gh.canWrite) { toast('כדי לבדוק עכשיו צריך לחבר את GitHub בהגדרות'); openSettings(); return; }
+  if (!gh.canWrite && !(await connect('כדי להפעיל בדיקה מהמכשיר הזה צריך לחבר אותו פעם אחת.'))) return;
   try {
     await gh.dispatch(id);
     checking.set(id, Date.now()); render();
@@ -284,7 +284,6 @@ function syncForm() {
   $('fixRow').classList.toggle('hidden', flex); $('flexRow').classList.toggle('hidden', !flex);
 }
 function openEditor(id) {
-  if (!gh.canWrite) { toast('כדי להוסיף ולערוך צריך לחבר את GitHub בהגדרות'); openSettings(); return; }
   const w = id ? CFG.watches.find(x => x.id === id) : null; editId = w?.id || null;
   $('dlgT').textContent = w ? 'עריכת מעקב' : 'מעקב חדש'; $('ferr').textContent = '';
   $('f-from').value = w ? w.from.join(', ') : 'TLV'; $('f-to').value = w ? w.to.join(', ') : ''; $('f-name').value = w?.name || '';
@@ -343,6 +342,9 @@ $('form').addEventListener('submit', async e => {
   const changed = !old || CORE.some(k => JSON.stringify(old[k] ?? null) !== JSON.stringify(w[k] ?? null));
   if (old && changed) w.rev = Date.now();
   if (!old) delete w.rev;
+  pendingEdit = !gh.canWrite;
+  if (!gh.canWrite && !(await connect('המעקב מוכן. נשאר רק לחבר את המכשיר הזה, פעם אחת, כדי לשמור אותו.'))) return;
+  pendingEdit = false; if (!$('dlg').open) $('dlg').showModal();
   $('save').disabled = true; $('save').innerHTML = '<span class="spin"></span> שומר…';
   try {
     await saveWatch(w, !old);
@@ -354,6 +356,41 @@ $('form').addEventListener('submit', async e => {
 });
 document.querySelector('.presets').addEventListener('click', e => { const p = e.target.closest('[data-p]')?.dataset.p; if (p) { PRE[p](); syncForm(); toast('הוחל: ' + e.target.textContent, { ms: 2000 }); } });
 $('form').addEventListener('change', syncForm);
+
+/* ================= one-time device connection ================= */
+// Saving needs a GitHub token on this device. The dialog opens GitHub's token page already
+// filled in (name, repo owner, permissions), so connecting is: create, copy, paste. Once per device.
+let connResolve = null;
+function connect(why) {
+  const owner = gh.owner || 'shayfass';
+  const q = new URLSearchParams({ name: 'מעקב טיסות ' + new Date().toLocaleDateString('he-IL'), description: 'Flight tracker web app: save watches and run price checks', target_name: owner, expires_in: '366', contents: 'write', actions: 'write' });
+  $('connLink').href = 'https://github.com/settings/personal-access-tokens/new?' + q;
+  $('connRepo').textContent = gh.repo || 'flight-tracker';
+  $('connWhy').textContent = why || 'מחברים את המכשיר פעם אחת, ואחר כך מוסיפים, עורכים ובודקים מחירים ישירות מכאן.';
+  $('connTok').value = ''; $('connErr').textContent = '';
+  if ($('dlg').open) $('dlg').close();
+  $('conn').showModal();
+  return new Promise(r => { connResolve = r; });
+}
+function connDone(ok) { const r = connResolve; connResolve = null; if (r) r(ok); }
+$('conn').addEventListener('close', () => { if (connResolve) connDone(false); if (pendingEdit) { $('dlg').showModal(); pendingEdit = false; } });
+let pendingEdit = false;
+$('connForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('connTok').value.trim();
+  if (!/^(github_pat_|ghp_)/.test(t)) { $('connErr').textContent = 'זה לא נראה כמו מפתח של GitHub. הוא מתחיל ב-github_pat_'; return; }
+  const btn = $('connGo'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> בודק…';
+  const prev = gh.token; gh.token = t;
+  try {
+    await gh.read('watches.json');
+    ls.set('ft.token', t); ls.set('ft.owner', gh.owner); ls.set('ft.repo', gh.repo);
+    const r = connResolve; connResolve = null; $('conn').close();
+    toast('המכשיר מחובר ✓'); render(); if (r) r(true);
+  } catch (err) {
+    gh.token = prev;
+    $('connErr').textContent = err.status === 401 ? 'המפתח לא תקין או שפג תוקפו.' : err.status === 404 || err.status === 403 ? 'למפתח אין גישה לריפו ' + gh.repo + '. בעמוד של GitHub צריך לבחור Only select repositories ואז ' + gh.repo + '.' : 'החיבור נכשל: ' + err.message;
+  } finally { btn.disabled = false; btn.textContent = 'חבר'; }
+});
 
 /* ================= settings ================= */
 function openSettings() {
@@ -405,9 +442,10 @@ document.addEventListener('click', async e => {
   const a = b.dataset.a, id = b.dataset.id || card?.dataset.id, w = CFG.watches.find(x => x.id === id);
   if (a === 'new') return openEditor();
   if (a === 'settings') return openSettings();
+  if (a === 'connect') return connect();
   if (a === 'check') return checkNow(id);
   if (a === 'edit') return openEditor(id);
-  if (!gh.canWrite) { toast('כדי לערוך צריך לחבר את GitHub בהגדרות'); return openSettings(); }
+  if ((a === 'toggle' || a === 'del') && !gh.canWrite && !(await connect('כדי לשנות מעקבים מהמכשיר הזה צריך לחבר אותו פעם אחת.'))) return;
   if (a === 'toggle' && w) {
     try { await gh.change(d => { const x = d.watches.find(y => y.id === id); if (x) x.on = !x.on; }, (w.on ? 'Pause ' : 'Resume ') + id); w.on = !w.on; render(); }
     catch (err) { toast('נכשל: ' + err.message); }
