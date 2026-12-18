@@ -83,8 +83,8 @@ function tags(w) {
   if (w.bags === 'carry') t.push('טרולי'); if (w.bags === 'checked') t.push('מזוודה');
   if (w.cabin && w.cabin !== 'economy') t.push(CAB[w.cabin]);
   if (w.dur) t.push('עד ' + w.dur + ' שע׳');
-  if (w.air?.length) t.push(w.air.join(' '));
-  if (w.avoid?.length) t.push('בלי ' + w.avoid.join(' '));
+  if (w.air?.length) t.push(w.air.map(c => ALMAP[c]?.he || c).join(', '));
+  if (w.avoid?.length) t.push('בלי ' + w.avoid.map(c => ALMAP[c]?.he || c).join(', '));
   const p = (+w.ad || 1) + (+w.ch || 0); if (p > 1) t.push(p + ' נוסעים');
   if (w.target) t.push('יעד ' + money(w.target, w.cur));
   return t;
@@ -149,7 +149,7 @@ function render() {
   g.innerHTML = !loaded ? '<div class="empty"><span class="spin"></span></div>' : a.length ? a.map(w => {
     const s = S(w), c = change(w), vd = verdict(w), busy = checking.has(w.id);
     return '<article class="card' + (w.id === selId ? ' sel' : '') + (w.on ? '' : ' off') + '" data-id="' + esc(w.id) + '" tabindex="0">' +
-      '<div class="hd"><div><h3>' + esc(w.name || routeTxt(w)) + '</h3><div class="sub">' + (w.name ? '<span class="ltr">' + esc(routeTxt(w)) + '</span> · ' : '') + esc(datesTxt(w)) + '</div></div>' +
+      '<div class="hd"><div><h3>' + esc(w.name || [...new Set(w.to.map(cityOf))].join(' / ')) + '</h3><div class="sub">' + (w.name ? '<span class="ltr">' + esc(routeTxt(w)) + '</span> · ' : '') + esc(datesTxt(w)) + '</div></div>' +
       (vd ? '<span class="chip' + (vd === 'low' ? ' deal' : '') + '">' + VTXT[vd] + '</span>' : w.on ? '' : '<span class="chip">מושהה</span>') + '</div>' +
       '<div class="tags">' + tags(w).map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
       '<div class="pr"><span class="num">' + money(s.last?.price, w.cur) + '</span>' +
@@ -178,7 +178,7 @@ function renderHero() {
   const hist = (s.hist || []);
   h.innerHTML = '<div class="hero"><div>' +
     '<div class="trip-name">' + esc(w.name || 'מעקב') + '</div>' +
-    '<div class="codes"><div>' + esc(w.from.join('/')) + '<small>מוצא</small></div><div>' + esc(w.to.join('/')) + '<small>יעד</small></div></div>' +
+    '<div class="codes"><div>' + esc(w.from.join('/')) + '<small>' + esc([...new Set(w.from.map(cityOf))].join(' / ')) + '</small></div><div>' + esc(w.to.join('/')) + '<small>' + esc([...new Set(w.to.map(cityOf))].join(' / ')) + '</small></div></div>' +
     pathSvg() +
     '<div class="when">' + esc(datesTxt(w)) + '</div>' +
     '<div class="priceline"><span class="price num">' + money(L.price, w.cur) + '</span>' +
@@ -269,6 +269,69 @@ async function saveWatch(w, isNew) {
   }, (isNew ? 'Add' : 'Update') + ' watch ' + (w.name || routeTxt(w)));
 }
 
+
+/* ================= pickers (airports, airlines) ================= */
+const norm = s => String(s || '').toLowerCase().replace(/[׳'"״\-–.,()]/g, ' ').replace(/\s+/g, ' ').trim();
+const AP = (window.AIRPORTS || []).map(([code, he, en, country, name]) => ({ code, he, en, country, name, key: norm([code, he, en, country, name].join(' ')) }));
+const APMAP = Object.fromEntries(AP.map(a => [a.code, a]));
+const GROUPS = (window.AIRPORT_GROUPS || []).map(([he, en, codes]) => ({ he, en, codes, key: norm(he + ' ' + en) }));
+const AL_ = (window.AIRLINES || []).map(([code, he, en]) => ({ code, he, en, key: norm(code + ' ' + he + ' ' + en) }));
+const ALMAP = Object.fromEntries(AL_.map(a => [a.code, a]));
+const cityOf = c => APMAP[c]?.he || c;
+const POPULAR = ['TLV', 'ATH', 'LCA', 'FCO', 'BCN', 'LHR', 'CDG', 'AMS', 'BUD', 'PRG', 'DXB', 'BKK'];
+function Picker(id, kind) {
+  const old = $(id), wrap = document.createElement('div'), chipsEl = document.createElement('span'), q = document.createElement('input'), box = document.createElement('div');
+  wrap.className = 'pick'; box.className = 'plist hidden'; box.setAttribute('role', 'listbox');
+  q.id = id; q.autocomplete = 'off'; q.placeholder = old.placeholder; q.setAttribute('role', 'combobox'); q.setAttribute('aria-autocomplete', 'list');
+  chipsEl.className = 'pchips'; wrap.append(chipsEl, q, box); old.replaceWith(wrap);
+  let vals = [], opts = [], act = 0;
+  const label = c => kind === 'airport' ? (APMAP[c]?.he || c) : (ALMAP[c]?.he || c);
+  const drawChips = () => { chipsEl.innerHTML = vals.map(c => '<span class="pchip">' + esc(label(c)) + ' <b class="ltr">' + esc(c.length > 3 ? '' : c) + '</b><button type="button" data-rm="' + esc(c) + '" aria-label="הסר ' + esc(label(c)) + '">×</button></span>').join(''); q.placeholder = vals.length ? '' : old.placeholder; };
+  function search() {
+    const t = norm(q.value), out = [];
+    if (kind === 'airport') {
+      if (!t) POPULAR.forEach(c => APMAP[c] && out.push({ codes: [c], a: APMAP[c] }));
+      else {
+        GROUPS.filter(g => g.key.includes(t)).forEach(g => out.push({ codes: g.codes, group: g }));
+        const up = t.toUpperCase();
+        const hits = AP.filter(a => a.key.includes(t)).sort((x, y) => (y.code === up) - (x.code === up) || (y.key.startsWith(t)) - (x.key.startsWith(t)));
+        hits.forEach(a => out.push({ codes: [a.code], a }));
+        if (/^[a-z]{3}$/.test(t) && !APMAP[up]) out.push({ codes: [up], free: true });
+      }
+    } else {
+      const list = t ? AL_.filter(a => a.key.includes(t)) : AL_;
+      list.forEach(a => out.push({ codes: [a.code], l: a }));
+      if (/^[a-z0-9]{2}$/.test(t) && !ALMAP[t.toUpperCase()]) out.push({ codes: [t.toUpperCase()], free: true });
+    }
+    opts = out.filter(o => !o.codes.every(c => vals.includes(c))).slice(0, 40); act = 0; drawList();
+  }
+  function drawList() {
+    if (!opts.length) { box.innerHTML = '<div class="opt none">' + (q.value ? 'לא נמצא. אפשר להקליד קוד באנגלית' : 'אין עוד אפשרויות') + '</div>'; }
+    else box.innerHTML = opts.map((o, i) => '<div class="opt" role="option" data-i="' + i + '" aria-selected="' + (i === act) + '">' +
+      (o.group ? '<span><b>' + esc(o.group.he) + '</b> · כל שדות התעופה</span><small class="ltr">' + esc(o.codes.join(' ')) + '</small>'
+        : o.a ? '<span><b>' + esc(o.a.he) + '</b>' + (o.a.name ? ' · ' + esc(o.a.name) : '') + ' <small>' + esc(o.a.country) + '</small></span><small class="ltr">' + esc(o.a.code) + '</small>'
+        : o.l ? '<span><b>' + esc(o.l.he) + '</b> <small class="ltr">' + esc(o.l.en) + '</small></span><small class="ltr">' + esc(o.l.code.length < 4 ? o.l.code : '') + '</small>'
+        : '<span>להוסיף את הקוד</span><small class="ltr">' + esc(o.codes[0]) + '</small>') + '</div>').join('');
+    box.classList.remove('hidden'); q.setAttribute('aria-expanded', 'true');
+    box.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' });
+  }
+  const close = () => { box.classList.add('hidden'); q.setAttribute('aria-expanded', 'false'); };
+  function pick(i) { const o = opts[i]; if (!o) return; o.codes.forEach(c => { if (!vals.includes(c)) vals.push(c); }); q.value = ''; drawChips(); search(); q.focus(); wrap.dispatchEvent(new Event('change', { bubbles: true })); }
+  q.addEventListener('focus', search); q.addEventListener('input', search);
+  q.addEventListener('blur', () => setTimeout(close, 150));
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); act = Math.min(act + 1, opts.length - 1); drawList(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(act - 1, 0); drawList(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (q.value || !box.classList.contains('hidden')) pick(act); }
+    else if (e.key === 'Escape' && !box.classList.contains('hidden')) { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Backspace' && !q.value && vals.length) { vals.pop(); drawChips(); search(); }
+  });
+  box.addEventListener('mousedown', e => { e.preventDefault(); const o = e.target.closest('[data-i]'); if (o) pick(+o.dataset.i); });
+  wrap.addEventListener('click', e => { const rm = e.target.closest('[data-rm]'); if (rm) { vals = vals.filter(v => v !== rm.dataset.rm); drawChips(); } q.focus(); });
+  return { get: () => [...vals], set: v => { vals = [...(v || [])]; q.value = ''; drawChips(); close(); } };
+}
+const P = { from: Picker('f-from', 'airport'), to: Picker('f-to', 'airport'), air: Picker('f-air', 'airline'), avoid: Picker('f-avoid', 'airline') };
+
 /* ================= editor ================= */
 function chips(box, name, items) { $(box).innerHTML = items.map(([v, t], i) => '<label><input type="checkbox" name="' + name + '" id="' + name + i + '" value="' + v + '"><span>' + t + '</span></label>').join(''); }
 chips('ddBox', 'dd', DAYS.map((d, i) => [i, d])); chips('rdBox', 'rd', DAYS.map((d, i) => [i, d]));
@@ -286,14 +349,14 @@ function syncForm() {
 function openEditor(id) {
   const w = id ? CFG.watches.find(x => x.id === id) : null; editId = w?.id || null;
   $('dlgT').textContent = w ? 'עריכת מעקב' : 'מעקב חדש'; $('ferr').textContent = '';
-  $('f-from').value = w ? w.from.join(', ') : 'TLV'; $('f-to').value = w ? w.to.join(', ') : ''; $('f-name').value = w?.name || '';
+  P.from.set(w ? w.from : ['TLV']); P.to.set(w ? w.to : []); $('f-name').value = w?.name || '';
   radio('trip', w?.trip || 'rt'); radio('mode', w?.mode || 'fixed');
   $('f-dep').value = w?.dep || ''; $('f-ret').value = w?.ret || '';
   $('f-wfrom').value = w?.wFrom || addDays(today(), 14); $('f-wto').value = w?.wTo || addDays(today(), 90);
   $('f-nmin').value = w?.nMin || 3; $('f-nmax').value = w?.nMax || 5;
   boxes('dd', w?.dd); boxes('rd', w?.rd); boxes('dt', w?.dt); boxes('rtm', w?.rt);
   radio('stops', w?.stops || 'any'); $('f-dur').value = w?.dur || '';
-  $('f-air').value = (w?.air || []).join(', '); $('f-avoid').value = (w?.avoid || []).join(', ');
+  P.air.set(w?.air); P.avoid.set(w?.avoid);
   radio('bags', w?.bags || 'none'); $('f-cabin').value = w?.cabin || 'economy';
   $('f-ad').value = w?.ad || 1; $('f-ch').value = w?.ch || 0; $('f-cur').value = w?.cur || 'ILS';
   $('f-target').value = w?.target || ''; $('f-pct').value = w?.pct ?? 5; $('f-low').checked = w ? w.newLow !== false : true;
@@ -302,16 +365,15 @@ function openEditor(id) {
 }
 function readForm() {
   const err = m => { $('ferr').textContent = m; return null; };
-  const iata = s => list(s).map(x => x.toUpperCase());
-  const from = iata($('f-from').value), to = iata($('f-to').value);
+  const from = P.from.get(), to = P.to.get();
   if (!from.length) return err('חסר שדה מוצא');
   if (!to.length) return err('חסר יעד');
-  if ([...from, ...to].some(x => !/^[A-Z]{3}$/.test(x))) return err('מוצא ויעד צריכים להיות קודי שדות תעופה באנגלית, למשל TLV, ATH');
+  if (from.some(x => to.includes(x))) return err('אותו שדה תעופה מופיע גם במוצא וגם ביעד');
   const trip = rv('trip'), mode = rv('mode');
   const o = {
     from, to, name: $('f-name').value.trim(), trip, mode,
     dd: bv('dd').map(Number), rd: bv('rd').map(Number), dt: bv('dt'), rt: bv('rtm'),
-    stops: rv('stops'), dur: +$('f-dur').value || null, air: iata($('f-air').value), avoid: iata($('f-avoid').value),
+    stops: rv('stops'), dur: +$('f-dur').value || null, air: P.air.get(), avoid: P.avoid.get(),
     bags: rv('bags'), cabin: $('f-cabin').value, ad: Math.max(1, +$('f-ad').value || 1), ch: Math.max(0, +$('f-ch').value || 0), cur: $('f-cur').value,
     target: +$('f-target').value || null, pct: +$('f-pct').value || null, newLow: $('f-low').checked, freq: +$('f-freq').value, on: $('f-on').checked,
   };

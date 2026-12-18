@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&family=Rubik:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -61,8 +61,8 @@
       <div class="sec">
         <h4>לאן טסים</h4>
         <div class="row">
-          <div class="f"><label for="f-from">מאיפה (קודי שדות, אפשר כמה)</label><input id="f-from" placeholder="TLV" autocomplete="off" dir="ltr"></div>
-          <div class="f"><label for="f-to">לאן (אפשר כמה)</label><input id="f-to" placeholder="ATH, LCA" autocomplete="off" dir="ltr"></div>
+          <div class="f"><label for="f-from">מאיפה (אפשר לבחור כמה)</label><input id="f-from" placeholder="עיר או שדה תעופה"></div>
+          <div class="f"><label for="f-to">לאן (אפשר לבחור כמה)</label><input id="f-to" placeholder="הקלידו עיר, מדינה או קוד"></div>
         </div>
         <div class="row">
           <div class="f"><label for="f-name">שם למעקב</label><input id="f-name" placeholder="חופשה ביוון"></div>
@@ -103,10 +103,9 @@
       <div class="sec">
         <h4>טיסה ונוסעים</h4>
         <div class="row">
-          <div class="f"><label for="f-air">רק החברות האלה</label><input id="f-air" placeholder="LY, A3" dir="ltr"></div>
-          <div class="f"><label for="f-avoid">בלי החברות האלה</label><input id="f-avoid" placeholder="W6" dir="ltr"></div>
+          <div class="f"><label for="f-air">רק החברות האלה</label><input id="f-air" placeholder="לא משנה"></div>
+          <div class="f"><label for="f-avoid">בלי החברות האלה</label><input id="f-avoid" placeholder="אין"></div>
         </div>
-        <p class="hint">קודי חברות בשתי אותיות: LY אל על, IZ ארקיע, 6H ישראייר, A3 אגיאן, W6 וויז, FR ריינאייר, U2 איזיג׳ט.</p>
         <span class="lab">כבודה</span>
         <div class="seg"><label><input type="radio" name="bags" id="b-none" value="none" checked><span>תיק אישי</span></label><label><input type="radio" name="bags" id="b-carry" value="carry"><span>טרולי</span></label><label><input type="radio" name="bags" id="b-chk" value="checked"><span>מזוודה</span></label></div>
         <div class="row">
@@ -197,6 +196,7 @@
 </aside>
 <div id="toasts" aria-live="polite"></div>
 
-<script src="app.js?v=3" defer></script>
+<script src="places.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
