@@ -1,5 +1,16 @@
 [
   {
+    "id": "amxue8enuszvl",
+    "watchId": "wexample1",
+    "title": "סופ״ש באתונה: ₪1,084",
+    "body": "שפל מחיר חדש · היה ₪1,119",
+    "price": 1084,
+    "prev": 1119,
+    "cur": "ILS",
+    "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAyLTExKABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDItMTQoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+    "at": 1797683319354
+  },
+  {
     "id": "amxtjjjy6umcl",
     "watchId": "wexample1",
     "title": "סופ״ש באתונה: ₪1,119",
