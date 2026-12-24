@@ -1,7 +1,7 @@
 {
   "usage": {
     "month": "2026-12",
-    "searches": 18
+    "searches": 20
   },
   "watches": {
     "wexample1": {
@@ -40,6 +40,10 @@
         },
         {
           "t": 1798021423499,
+          "p": 997
+        },
+        {
+          "t": 1798076021048,
           "p": 997
         }
       ],
@@ -184,18 +188,18 @@
         },
         "2027-02-18|2027-02-21": {
           "found": true,
-          "price": 1237,
+          "price": 1285,
           "dep": "2027-02-18",
           "ret": "2027-02-21",
-          "airline": "El Al",
+          "airline": "Bluebird Airways",
           "out": {
             "date": "2027-02-18",
-            "dep": "06:40",
-            "arr": "08:55",
+            "dep": "08:20",
+            "arr": "10:30",
             "from": "TLV",
             "to": "ATH",
             "stops": 0,
-            "duration": "2h 15m"
+            "duration": "2h 10m"
           },
           "inb": {
             "date": "2027-02-21"
@@ -203,11 +207,11 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAyLTE4KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDItMjEoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797743759176
+          "t": 1798076021048
         },
         "2027-02-25|2027-02-28": {
           "found": true,
-          "price": 1315,
+          "price": 1252,
           "dep": "2027-02-25",
           "ret": "2027-02-28",
           "airline": "Bluebird Airways",
@@ -226,7 +230,7 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAyLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDItMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797743759176
+          "t": 1798076021048
         },
         "2027-03-04|2027-03-07": {
           "found": true,
@@ -321,8 +325,8 @@
           "t": 1797850256487
         }
       },
-      "cursor": 6,
-      "checkedAt": 1798021423499,
+      "cursor": 8,
+      "checkedAt": 1798076021048,
       "last": {
         "price": 997,
         "airline": "Bluebird Airways",
@@ -340,7 +344,7 @@
         },
         "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
         "level": null,
-        "at": 1798021423499,
+        "at": 1798076021048,
         "source": "Google Flights"
       },
       "note": "",
@@ -349,9 +353,9 @@
     }
   },
   "lastRun": {
-    "at": 1798052836569,
-    "checked": 0,
-    "searches": 0,
+    "at": 1798076021048,
+    "checked": 1,
+    "searches": 2,
     "note": ""
   }
 }
