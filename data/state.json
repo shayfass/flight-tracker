@@ -1,7 +1,7 @@
 {
   "usage": {
     "month": "2026-12",
-    "searches": 22
+    "searches": 24
   },
   "watches": {
     "wexample1": {
@@ -49,6 +49,10 @@
         {
           "t": 1798138511709,
           "p": 997
+        },
+        {
+          "t": 1798195571067,
+          "p": 1120
         }
       ],
       "combos": {
@@ -284,14 +288,14 @@
         },
         "2027-03-18|2027-03-21": {
           "found": true,
-          "price": 1345,
+          "price": 1381,
           "dep": "2027-03-18",
           "ret": "2027-03-21",
-          "airline": "Arkia",
+          "airline": "Bluebird Airways",
           "out": {
             "date": "2027-03-18",
-            "dep": "08:30",
-            "arr": "10:40",
+            "dep": "08:20",
+            "arr": "10:30",
             "from": "TLV",
             "to": "ATH",
             "stops": 0,
@@ -303,18 +307,18 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTE4KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjEoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797850256487
+          "t": 1798195571067
         },
         "2027-03-25|2027-03-28": {
           "found": true,
-          "price": 997,
+          "price": 1275,
           "dep": "2027-03-25",
           "ret": "2027-03-28",
-          "airline": "Bluebird Airways",
+          "airline": "Arkia",
           "out": {
             "date": "2027-03-25",
-            "dep": "08:20",
-            "arr": "10:30",
+            "dep": "08:30",
+            "arr": "10:40",
             "from": "TLV",
             "to": "ATH",
             "stops": 0,
@@ -326,16 +330,16 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797850256487
+          "t": 1798195571067
         }
       },
-      "cursor": 10,
-      "checkedAt": 1798138511709,
+      "cursor": 0,
+      "checkedAt": 1798195571067,
       "last": {
-        "price": 997,
+        "price": 1120,
         "airline": "Bluebird Airways",
         "out": {
-          "date": "2027-03-25",
+          "date": "2027-02-11",
           "dep": "08:20",
           "arr": "10:30",
           "from": "TLV",
@@ -344,11 +348,11 @@
           "duration": "2h 10m"
         },
         "inb": {
-          "date": "2027-03-28"
+          "date": "2027-02-14"
         },
-        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAyLTExKABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDItMTQoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
         "level": null,
-        "at": 1798138511709,
+        "at": 1798195571067,
         "source": "Google Flights"
       },
       "note": "",
@@ -357,9 +361,9 @@
     }
   },
   "lastRun": {
-    "at": 1798162008767,
-    "checked": 0,
-    "searches": 0,
+    "at": 1798195571067,
+    "checked": 1,
+    "searches": 2,
     "note": ""
   }
 }
