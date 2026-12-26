@@ -1,7 +1,7 @@
 {
   "usage": {
     "month": "2026-12",
-    "searches": 26
+    "searches": 28
   },
   "watches": {
     "wexample1": {
@@ -57,6 +57,10 @@
         {
           "t": 1798247924133,
           "p": 1073
+        },
+        {
+          "t": 1798307041694,
+          "p": 1073
         }
       ],
       "combos": {
@@ -108,7 +112,7 @@
         },
         "2027-01-21|2027-01-24": {
           "found": true,
-          "price": 1160,
+          "price": 1150,
           "dep": "2027-01-21",
           "ret": "2027-01-24",
           "airline": "Bluebird Airways",
@@ -127,11 +131,11 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTIxKABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMjQoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797967624675
+          "t": 1798307041694
         },
         "2027-01-28|2027-01-31": {
           "found": true,
-          "price": 1360,
+          "price": 1348,
           "dep": "2027-01-28",
           "ret": "2027-01-31",
           "airline": "Bluebird Airways",
@@ -150,7 +154,7 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTI4KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMzEoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1797967624675
+          "t": 1798307041694
         },
         "2027-02-04|2027-02-07": {
           "found": true,
@@ -337,8 +341,8 @@
           "t": 1798195571067
         }
       },
-      "cursor": 2,
-      "checkedAt": 1798247924133,
+      "cursor": 4,
+      "checkedAt": 1798307041694,
       "last": {
         "price": 1073,
         "airline": "Arkia",
@@ -356,7 +360,7 @@
         },
         "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTE0KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMTcoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
         "level": null,
-        "at": 1798247924133,
+        "at": 1798307041694,
         "source": "Google Flights"
       },
       "note": "",
@@ -365,9 +369,9 @@
     }
   },
   "lastRun": {
-    "at": 1798280146071,
-    "checked": 0,
-    "searches": 0,
+    "at": 1798307041694,
+    "checked": 1,
+    "searches": 2,
     "note": ""
   }
 }
