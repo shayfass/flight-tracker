@@ -1,7 +1,7 @@
 {
   "usage": {
     "month": "2026-12",
-    "searches": 34
+    "searches": 36
   },
   "watches": {
     "wexample1": {
@@ -73,6 +73,10 @@
         {
           "t": 1798458564826,
           "p": 1073
+        },
+        {
+          "t": 1798528924731,
+          "p": 1063
         }
       ],
       "combos": {
@@ -308,7 +312,7 @@
         },
         "2027-03-18|2027-03-21": {
           "found": true,
-          "price": 1381,
+          "price": 1259,
           "dep": "2027-03-18",
           "ret": "2027-03-21",
           "airline": "Bluebird Airways",
@@ -327,11 +331,11 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTE4KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjEoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1798195571067
+          "t": 1798528924731
         },
         "2027-03-25|2027-03-28": {
           "found": true,
-          "price": 1275,
+          "price": 1063,
           "dep": "2027-03-25",
           "ret": "2027-03-28",
           "airline": "Arkia",
@@ -350,16 +354,16 @@
           "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
           "typ": null,
           "level": null,
-          "t": 1798195571067
+          "t": 1798528924731
         }
       },
-      "cursor": 10,
-      "checkedAt": 1798458564826,
+      "cursor": 0,
+      "checkedAt": 1798528924731,
       "last": {
-        "price": 1073,
+        "price": 1063,
         "airline": "Arkia",
         "out": {
-          "date": "2027-01-14",
+          "date": "2027-03-25",
           "dep": "08:30",
           "arr": "10:40",
           "from": "TLV",
@@ -368,11 +372,11 @@
           "duration": "2h 10m"
         },
         "inb": {
-          "date": "2027-01-17"
+          "date": "2027-03-28"
         },
-        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAxLTE0KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDEtMTcoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=il&curr=ILS&tfs=CBwQAhokEgoyMDI3LTAzLTI1KABABkgLagcIARIDVExWcgcIARIDQVRIGiQSCjIwMjctMDMtMjgoAEASSBdqBwgBEgNBVEhyBwgBEgNUTFZAAUgBagIQAXABmAEB&tfu=EgIIAg",
         "level": null,
-        "at": 1798458564826,
+        "at": 1798528924731,
         "source": "Google Flights"
       },
       "note": "",
@@ -381,9 +385,9 @@
     }
   },
   "lastRun": {
-    "at": 1798497641759,
-    "checked": 0,
-    "searches": 0,
+    "at": 1798528924731,
+    "checked": 1,
+    "searches": 2,
     "note": ""
   }
 }
