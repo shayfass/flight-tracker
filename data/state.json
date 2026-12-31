@@ -1,7 +1,7 @@
 {
   "usage": {
-    "month": "2026-12",
-    "searches": 42
+    "month": "2027-01",
+    "searches": 0
   },
   "watches": {
     "wexample1": {
@@ -397,9 +397,9 @@
     }
   },
   "lastRun": {
-    "at": 1798737593254,
-    "checked": 1,
-    "searches": 2,
+    "at": 1798760572789,
+    "checked": 0,
+    "searches": 0,
     "note": ""
   }
 }
